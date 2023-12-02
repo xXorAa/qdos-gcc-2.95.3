@@ -2929,6 +2929,9 @@ for machine in $build $host $target; do
 	i[34567]86-*-*)
 		cpu_type=i386
 		;;
+	x86_64-*-*)
+		cpu_type=i386
+		;;
 	hppa*-*-*)
 		cpu_type=pa
 		;;
@@ -3643,6 +3646,19 @@ for machine in $build $host $target; do
  			thread_file='posix'
  		fi
 		;;
+	x86_64-*-linux*)
+		xmake_file=x-linux
+		tm_file="i386/biarch64.h i386/i386.h i386/att.h linux.h i386/x86-64.h \
+			 i386/linux64.h"
+		tmake_file="t-slibgcc-elf-ver t-linux i386/t-crtstuff"
+		extra_parts="crtbegin.o crtbeginS.o crtend.o crtendS.o"
+		gnu_ld=yes
+		float_format=i386
+		if test x$enable_threads = xyes; then
+			thread_file='posix'
+		fi
+		;;
+
 	i[34567]86-*-gnu*)
 		float_format=i386
 		;;
@@ -5085,6 +5101,10 @@ for machine in $build $host $target; do
 		xm_file=rs6000/xm-beos.h
 		tmake_file=rs6000/t-beos
 		xmake_file=rs6000/x-beos
+		;;
+	powerpc-*-darwin*)
+		xm_file="rs6000/xm-rs6000.h rs6000/xm-darwin.h"
+		xmake_file=rs6000/x-darwin
 		;;
 	powerpc-*-sysv* | powerpc-*-elf*)
 		tm_file=rs6000/sysv4.h
