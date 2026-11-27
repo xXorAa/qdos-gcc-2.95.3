@@ -18,6 +18,7 @@ Make/Install
 
 On x86-64 Linux, use a separate build directory and a native host compiler.
 Select GNU89 mode for the legacy C sources when building with modern GCC.
+For Clang, use `CC=clang` and configure selects GNU89 mode for the host.
 
   mkdir ../build-qdos-gcc
   cd ../build-qdos-gcc

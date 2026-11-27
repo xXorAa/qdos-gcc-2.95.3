@@ -1104,6 +1104,16 @@ else
   CXXFLAGS=${CXXFLAGS-"-g -O2"}
 fi
 
+# The host sources use K&R C. Keep the language flag in CC so the
+# target compiler does not inherit it through CFLAGS_FOR_TARGET.
+case "${target_os}: ${CC} ${CFLAGS} ${CPPFLAGS} " in
+  qdos:*' -std='* | qdos:*' -ansi '*) ;;
+  qdos:*)
+    if ${CC} -dM -E -x c /dev/null 2>/dev/null | grep -q '^#define __clang__ '; then
+      CC="${CC} -std=gnu89"
+    fi ;;
+esac
+
 export CC
 export CXX
 export CFLAGS

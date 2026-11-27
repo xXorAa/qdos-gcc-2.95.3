@@ -345,7 +345,7 @@ print_rtl_graph_with_bb (base, suffix, rtx_first)
 	      bb = BASIC_BLOCK (i);
 
 	      /* End of the basic block.  */
-	      end_bb (fp, bb);
+	      end_bb (fp, i);
 
 	      /* Now specify the edges to all the successors of this
 		 basic block.  */

@@ -2220,7 +2220,7 @@ finished:
       free_pending_notes ();
       if (tag_table != NULL)
         {
-          tag_table = (TAG_ENTRY *) reverse_list (tag_table);
+          tag_table = (TAG_ENTRY *) reverse_list ((GENERIC_LIST *) tag_table);
           if (!no_headers)
             write_tag_table ();
         }
@@ -2279,7 +2279,7 @@ init_internals ()
 void
 init_paragraph ()
 {
-  free_and_clear (&output_paragraph);
+  free (output_paragraph);
   output_paragraph = (unsigned char *)xmalloc (paragraph_buffer_len);
   output_paragraph[0] = 0;
   output_paragraph_offset = 0;
