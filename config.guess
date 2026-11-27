@@ -535,7 +535,7 @@ EOF
     i*:CYGWIN*:*)
 	echo ${UNAME_MACHINE}-pc-cygwin32
 	exit 0 ;;
-    i*:MINGW*:*)
+    i*:MINGW*:* | x86_64:MINGW*:*)
 	echo ${UNAME_MACHINE}-pc-mingw32
 	exit 0 ;;
     i*:Windows_NT*:* | Pentium*:Windows_NT*:*)
@@ -556,6 +556,9 @@ EOF
 	exit 0 ;;
     *:GNU:*:*)
 	echo `echo ${UNAME_MACHINE}|sed -e 's,[-/].*$,,'`-unknown-gnu`echo ${UNAME_RELEASE}|sed -e 's,/.*$,,'`
+	exit 0 ;;
+    x86_64:Linux:*:*)
+	echo x86_64-pc-linux-gnu
 	exit 0 ;;
     *:Linux:*:*)
 	# uname on the ARM produces all sorts of strangeness, and we need to

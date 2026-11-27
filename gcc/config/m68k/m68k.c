@@ -3366,7 +3366,7 @@ output_andsi3 (operands)
 {
   int logval;
   if (GET_CODE (operands[2]) == CONST_INT
-      && (INTVAL (operands[2]) | 0xffff) == 0xffffffff
+      && (INTVAL (operands[2]) & 0xffff0000UL) == 0xffff0000UL
       && (DATA_REG_P (operands[0])
 	  || offsettable_memref_p (operands[0]))
       && !TARGET_5200)

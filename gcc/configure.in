@@ -122,6 +122,17 @@ if test x"${DEFAULT_ASSEMBLER+set}" = x"set"; then
   AC_DEFINE_UNQUOTED(DEFAULT_ASSEMBLER,"$DEFAULT_ASSEMBLER")
 fi
 
+AC_ARG_WITH(qdos-include,
+[  --with-qdos-include=DIR search DIR and DIR/sys for QDOS headers],
+[case "$withval" in
+  /* | ?:/*) ;;
+  *) AC_MSG_ERROR([--with-qdos-include requires an absolute directory]) ;;
+esac
+if test -n "`echo "$withval" | LC_ALL=C tr -d 'a-zA-Z0-9_./:+-'`"; then
+  AC_MSG_ERROR([invalid --with-qdos-include directory: $withval])
+fi
+AC_DEFINE_UNQUOTED(QDOS_INCLUDE_DIR, "$withval")])
+
 # With stabs
 AC_ARG_WITH(stabs,
 [  --with-stabs            arrange to use stabs instead of host debug format.],
@@ -1556,7 +1567,7 @@ changequote([,])dnl
 		exeext=.exe
 		;;
 changequote(,)dnl
-	i[34567]86-*-mingw32*)
+	i[34567]86-*-mingw32* | x86_64-*-mingw32*)
 changequote([,])dnl
 		tm_file=i386/mingw32.h
 		xm_file="${xm_file} i386/xm-mingw32.h"

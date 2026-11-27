@@ -7,7 +7,7 @@
 
 #include "config.h"
 
-#ifdef HAVE_SYS_ERRLIST
+#if defined (HAVE_SYS_ERRLIST) && !defined (__MINGW32__)
 /* Note that errno.h (not sure what OS) or stdio.h (BSD 4.4, at least)
    might declare sys_errlist in a way that the compiler might consider
    incompatible with our later declaration, perhaps by using const
@@ -19,7 +19,7 @@
 #include <stdio.h>
 #include <errno.h>
 
-#ifdef HAVE_SYS_ERRLIST
+#if defined (HAVE_SYS_ERRLIST) && !defined (__MINGW32__)
 #undef sys_errlist
 #endif
 
@@ -465,8 +465,12 @@ static const char **sys_errlist;
 
 #else
 
+#ifndef sys_nerr
 extern int sys_nerr;
+#endif
+#ifndef sys_errlist
 extern char *sys_errlist[];
+#endif
 
 #endif
 

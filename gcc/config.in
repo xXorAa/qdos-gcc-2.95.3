@@ -121,6 +121,9 @@
 /* Define to enable the use of a default linker. */
 #undef DEFAULT_LINKER
 
+/* Directory containing the QDOS target headers.  */
+#undef QDOS_INCLUDE_DIR
+
 /* Define if host mkdir takes a single argument. */
 #undef MKDIR_TAKES_ONE_ARG
 

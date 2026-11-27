@@ -12,9 +12,9 @@
 #include <sys/types.h>
 #include <signal.h>
 
-extern void abort PARAMS ((void)) ATTRIBUTE_NORETURN;
-
 #ifdef SIG_SETMASK
+#include <stdlib.h>
+
 int
 DEFUN(sigsetmask,(set),
       int set)

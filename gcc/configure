@@ -20,6 +20,8 @@ ac_help="$ac_help
 ac_help="$ac_help
   --with-as               arrange to use the specified as (full pathname)."
 ac_help="$ac_help
+  --with-qdos-include=DIR search DIR and DIR/sys for QDOS headers"
+ac_help="$ac_help
   --with-stabs            arrange to use stabs instead of host debug format."
 ac_help="$ac_help
   --with-elf              arrange to use ELF instead of host debug format."
@@ -694,6 +696,21 @@ if test x"${DEFAULT_ASSEMBLER+set}" = x"set"; then
 #define DEFAULT_ASSEMBLER "$DEFAULT_ASSEMBLER"
 EOF
 
+fi
+
+# Check whether --with-qdos-include or --without-qdos-include was given.
+if test "${with_qdos_include+set}" = set; then
+  withval="$with_qdos_include"
+  case "$withval" in
+    /* | ?:/*) ;;
+    *) { echo "configure: error: --with-qdos-include requires an absolute directory" 1>&2; exit 1; } ;;
+  esac
+  if test -n "`echo "$withval" | LC_ALL=C tr -d 'a-zA-Z0-9_./:+-'`"; then
+    { echo "configure: error: invalid --with-qdos-include directory: $withval" 1>&2; exit 1; }
+  fi
+  cat >> confdefs.h <<EOF
+#define QDOS_INCLUDE_DIR "$withval"
+EOF
 fi
 
 # With stabs
@@ -3892,7 +3909,7 @@ for machine in $build $host $target; do
 		fi
 		exeext=.exe
 		;;
-	i[34567]86-*-mingw32*)
+	i[34567]86-*-mingw32* | x86_64-*-mingw32*)
 		tm_file=i386/mingw32.h
 		xm_file="${xm_file} i386/xm-mingw32.h"
 		tmake_file="i386/t-cygwin i386/t-mingw32"

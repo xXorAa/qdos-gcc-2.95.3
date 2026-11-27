@@ -2,9 +2,9 @@
 
 *CHANGE* libgcc.a will now be built by default, disable it in
 gcc/config/m68k/t-qdos if it causes too many complications. To
-build the libs copy the qdos/qdos-{ar,ranlib} scripts somewhere
-into you path. You will also need a working as68 and slb in
-/usr/local/qdos-gcc/bin - ask for patches.
+build the libs install qdos-ar in the target tools directory
+(`exec_prefix/bin` for `--target=qdos`) and put qdos-ranlib
+on your PATH. You will also need a working as68 and slb.
 The lib may still need qdos-ranlib after it is built, install it
 by hand into /usr/local/qdos-gcc/lib.
 I had to use -O0 to build the libs with gcc-2.95.1, otherwise
@@ -16,22 +16,62 @@ doesn't accept space(s) between -o and its arg.
 Make/Install
 ============
 
-use of a build-dir recommended:
+On x86-64 Linux, use a separate build directory and a native host compiler.
+Select GNU89 mode for the legacy C sources when building with modern GCC.
+
   mkdir ../build-qdos-gcc
   cd ../build-qdos-gcc
-  ../gcc-source-dir/configure --target=qdos
+  CC='gcc -std=gnu89' ../gcc-2.95.3/configure --target=qdos
   make
   make install
 
-This will install 'qdos-gcc' in /usr/local/bin/
+If a fresh checkout tries to regenerate the bundled configure files, update
+their timestamps before building:
 
-Next you will need 'as' (as68) and 'ld' built from c68 sources in
-/usr/local/qdos-gcc/bin,
-QDOS/c68 includes in /usr/local/qdos-gcc/include and /usr/local/qdos-gcc/include/sys,
-c68 libs in /usr/local/qdos-gcc/lib
+  touch ../gcc-2.95.3/gcc/configure ../gcc-2.95.3/gcc/cstamp-h.in
+  touch ../gcc-2.95.3/gcc/config.in
+
+With the QDOS assembler and libraries still to be installed, build the
+compiler and generate m68k assembly with:
+
+  make all-libiberty
+  make -C gcc all.build
+  gcc/xgcc -Bgcc/ -m68000 -S example.c -o example.s
+
+The full build and install put 'qdos-gcc' in /usr/local/bin/.
+
+The c68 assembler and linker go in `exec_prefix/bin`. The compiler
+searches `exec_prefix/include` and `exec_prefix/include/sys` for QDOS/c68
+headers. The c68 libraries go in /usr/local/qdos-gcc/lib on Linux.
+
+To use another header directory, pass `--with-qdos-include=/path/to/include`
+to configure. The built compiler searches that directory and its `sys`
+subdirectory. Use an absolute path with forward slashes and avoid spaces
+and shell metacharacters.
+
 A few of the QDOS/c68 libs/includes/Makefiles may have wrongly spelled names
 (mostly case, sometimes '_/') which can cause rather mysterious build
 failures.
+
+Building the Windows x86-64 compiler from Linux
+==============================================
+
+Use a separate build directory and the 64-bit MinGW-w64 compiler. The
+machine-description generators run on Linux.
+
+  mkdir ../build-qdos-win64
+  cd ../build-qdos-win64
+  CC='x86_64-w64-mingw32-gcc -std=gnu89' CC_FOR_BUILD='gcc -std=gnu89' \
+    ac_exeext=.exe ../gcc-2.95.3/configure --build="$(sh ../gcc-2.95.3/config.guess)" \
+    --host=x86_64-w64-mingw32 --target=qdos --prefix=/qdos-gcc --disable-nls
+  make all-libiberty
+  make -C gcc CC='x86_64-w64-mingw32-gcc -std=gnu89' \
+    HOST_CC='gcc -std=gnu89' HOST_INTLLIBS= cc1.exe xgcc.exe cpp.exe cpp0.exe
+
+To generate assembly on Windows, copy xgcc.exe, cc1.exe and cpp0.exe to the
+same directory and run `xgcc.exe -B./ -m68000 -S example.c -o example.s`
+from that directory. Object files and linked programs also require the QDOS
+assembler, linker and target libraries for the Windows toolchain.
 
 Tools
 =====

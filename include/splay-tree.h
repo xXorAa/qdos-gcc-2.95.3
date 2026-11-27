@@ -30,6 +30,10 @@ Boston, MA 02111-1307, USA.  */
 #ifndef _SPLAY_TREE_H
 #define _SPLAY_TREE_H
 
+#ifdef _WIN64
+#include <stdint.h>
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif /* __cplusplus */
@@ -40,8 +44,13 @@ extern "C" {
    these types, if necessary.  These types should be sufficiently wide
    that any pointer or scalar can be cast to these types, and then
    cast back, without loss of precision.  */
+#ifdef _WIN64
+typedef uintptr_t splay_tree_key;
+typedef uintptr_t splay_tree_value;
+#else
 typedef unsigned long int splay_tree_key;
 typedef unsigned long int splay_tree_value;
+#endif
 
 /* Forward declaration for a node in the tree.  */
 typedef struct splay_tree_node *splay_tree_node;

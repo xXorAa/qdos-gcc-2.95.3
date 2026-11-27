@@ -84,7 +84,7 @@ HOST_PREFIX_1 = loser-
 
 # These flag values are normally overridden by the configure script.
 CFLAGS = -g
-CFLAGS_FOR_HOST = $(CFLAGS) -m32
+CFLAGS_FOR_HOST = $(CFLAGS)
 CXXFLAGS = -g -O2
 
 LIBCFLAGS = $(CFLAGS_FOR_HOST)
@@ -230,11 +230,10 @@ CC_FOR_TARGET = ` \
     fi; \
   fi`
 
-# If CC_FOR_TARGET is not overriden on the command line, then this
-# variable is passed down to the gcc Makefile, where it is used to
-# build libgcc2.a.  We define it here so that it can itself be
+# Pass the executable suffix through the shell to the gcc Makefile,
+# where exeext is configured for the host.  GCC_FOR_TARGET can be
 # overridden on the command line.
-GCC_FOR_TARGET = $$r/gcc/xgcc.exe -B$$r/gcc/ -B$(build_tooldir)/bin/ -I$(build_tooldir)/include
+GCC_FOR_TARGET = $$r/gcc/xgcc\$$(exeext) -B$$r/gcc/ -B$(build_tooldir)/bin/ -I$(build_tooldir)/include
 
 CHILL_FOR_TARGET = ` \
   if [ -f $$r/gcc/xgcc ] ; then \
@@ -310,6 +309,10 @@ WINDRES_FOR_TARGET = ` \
     fi; \
   fi`
 
+QDOS_AR_FOR_TARGET = $(build_tooldir)/bin/qdos-ar$(if $(filter mingw% cygwin%,$(build_os)),.exe)
+ifeq ($(target_os),qdos)
+AR_FOR_TARGET = $(QDOS_AR_FOR_TARGET)
+else
 AR_FOR_TARGET = ` \
   if [ -f $$r/binutils/ar ] ; then \
     echo $$r/binutils/ar ; \
@@ -320,6 +323,7 @@ AR_FOR_TARGET = ` \
        t='$(program_transform_name)'; echo ar | sed -e 's/x/x/' $$t ; \
     fi; \
   fi`
+endif
 
 RANLIB_FOR_TARGET = ` \
   if [ -f $$r/binutils/ranlib ] ; then \
