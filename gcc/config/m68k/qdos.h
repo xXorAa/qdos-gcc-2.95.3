@@ -167,7 +167,7 @@ Boston, MA 02111-1307, USA.  */
    This will control the use of inline 68881 insns in certain macros.  */
 
 #ifndef QDOS_INCLUDE_DIR
-#define QDOS_INCLUDE_DIR DRIVER_EXEC_PREFIX "/include"
+#define QDOS_INCLUDE_DIR DRIVER_EXEC_PREFIX "/share/qdos/include"
 #endif
 
 #define CPP_SPEC                                                               \
