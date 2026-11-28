@@ -10,9 +10,6 @@ by hand into /usr/local/qdos-gcc/lib.
 I had to use -O0 to build the libs with gcc-2.95.1, otherwise
 the compiler segfaulted.
 
-The 'ld' script is a wrapper to workaround the problem that c68-ld
-doesn't accept space(s) between -o and its arg.
-
 Make/Install
 ============
 
@@ -41,7 +38,8 @@ compiler and generate m68k assembly with:
 
 The full build and install put 'qdos-gcc' in /usr/local/bin/.
 
-The c68 assembler and linker go in `exec_prefix/bin`. The compiler
+Install the assembler wrapper as `qdos-as` (or `qdos-as.exe` on Windows)
+in `exec_prefix/bin`, alongside the QDOS linker. The compiler
 searches `exec_prefix/include` and `exec_prefix/include/sys` for QDOS/c68
 headers. The c68 libraries go in /usr/local/qdos-gcc/lib on Linux.
 
@@ -74,21 +72,11 @@ same directory and run `xgcc.exe -B./ -m68000 -S example.c -o example.s`
 from that directory. Object files and linked programs also require the QDOS
 assembler, linker and target libraries for the Windows toolchain.
 
-Tools
-=====
-
-see qdos dir
-
-c68 <-> gcc
-===========
-
-some known problems are described in qdos/c68.interoperability
-
 Special Flags
 =============
 
 any option that can trigger 68020 or fpu insn generation will cause output in
-GWass format, 'as' will be called with '-gwass' option.
+GWass format, 'qdos-as' will be called with '-gwass' option.
 
 -mc68lib use c68 calling convetnions for math library
 

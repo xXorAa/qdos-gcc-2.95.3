@@ -265,6 +265,10 @@ CXX_FOR_TARGET = ` \
     fi; \
   fi`
 
+QDOS_AS_FOR_TARGET = $(build_tooldir)/bin/qdos-as$(if $(filter mingw% cygwin%,$(build_os)),.exe)
+ifeq ($(target_os),qdos)
+AS_FOR_TARGET = $(QDOS_AS_FOR_TARGET)
+else
 AS_FOR_TARGET = ` \
   if [ -f $$r/gas/as-new ] ; then \
     echo $$r/gas/as-new ; \
@@ -275,6 +279,8 @@ AS_FOR_TARGET = ` \
        t='$(program_transform_name)'; echo as | sed -e 's/x/x/' $$t ; \
     fi; \
   fi`
+
+endif
 
 LD_FOR_TARGET = ` \
   if [ -f $$r/ld/ld-new ] ; then \

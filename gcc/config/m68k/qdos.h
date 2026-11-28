@@ -187,6 +187,8 @@ Boston, MA 02111-1307, USA.  */
 
 #define LIB_SPEC " -lc "
 
+#define ASSEMBLER_NAME "qdos-as"
+#define TARGET_ASSEMBLER_PREFIX DRIVER_EXEC_PREFIX "/bin/"
 #define LINKER_NAME DRIVER_EXEC_PREFIX "/bin/qld "
 
 #define STARTFILE_SPEC "" /* suppress crt0.o (c68 ld does it itself) */

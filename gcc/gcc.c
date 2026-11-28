@@ -467,6 +467,10 @@ proper position among the other output files.  */
 #endif
 #endif
 
+#ifndef ASSEMBLER_NAME
+#define ASSEMBLER_NAME "as"
+#endif
+
 #ifndef LINKER_NAME
 #define LINKER_NAME "collect2"
 #endif
@@ -627,7 +631,7 @@ static struct compiler default_compilers[] =
 		  %{g*} %{O*} %{W*} %{w} %{pedantic*}\
 		  %{pg:%{fomit-frame-pointer:%e-pg and -fomit-frame-pointer are incompatible}}\
 		  %{S:%W{o*}%{!o*:-o %b.s}}%{!S:-o %{|!pipe:%g.s}} |\n\
-                  %{!S:as %a %Y\
+                  %{!S:" ASSEMBLER_NAME " %a %Y\
 		     %{c:%W{o*}%{!o*:-o %w%b%O}}%{!c:-o %d%w%u%O}\
                      %{!pipe:%g.s} %A\n }}}}"
 #else /* ! USE_CPPLIB */
@@ -653,7 +657,7 @@ static struct compiler default_compilers[] =
 		   %{--help:--help} \
 		   %{pg:%{fomit-frame-pointer:%e-pg and -fomit-frame-pointer are incompatible}}\
 		   %{S:%W{o*}%{!o*:-o %b.s}}%{!S:-o %{|!pipe:%g.s}} |\n\
-              %{!S:as %a %Y\
+              %{!S:" ASSEMBLER_NAME " %a %Y\
 		      %{c:%W{o*}%{!o*:-o %w%b%O}}%{!c:-o %d%w%u%O}\
                       %{!pipe:%g.s} %A\n }}}}"
 #endif /* ! USE_CPPLIB */
@@ -698,12 +702,12 @@ static struct compiler default_compilers[] =
 			%{aux-info*} %{Qn:-fno-ident}\
 			%{pg:%{fomit-frame-pointer:%e-pg and -fomit-frame-pointer are incompatible}}\
 			%{S:%W{o*}%{!o*:-o %b.s}}%{!S:-o %{|!pipe:%g.s}} |\n\
-		     %{!S:as %a %Y\
+		     %{!S:" ASSEMBLER_NAME " %a %Y\
 			     %{c:%W{o*}%{!o*:-o %w%b%O}}%{!c:-o %d%w%u%O}\
 			     %{!pipe:%g.s} %A\n }}}}"}},
   {".s", {"@assembler"}},
   {"@assembler",
-   {"%{!M:%{!MM:%{!E:%{!S:as %a %Y\
+   {"%{!M:%{!MM:%{!E:%{!S:" ASSEMBLER_NAME " %a %Y\
 		            %{c:%W{o*}%{!o*:-o %w%b%O}}%{!c:-o %d%w%u%O}\
 			    %i %A\n }}}}"}},
   {".S", {"@assembler-with-cpp"}},
@@ -719,7 +723,7 @@ static struct compiler default_compilers[] =
 	%{fleading-underscore} %{fno-leading-underscore}\
 	%{g*} %{W*} %{w} %{pedantic*} %{H} %{d*} %C %{D*} %{U*} %{i*} %Z\
         %i %{!M:%{!MM:%{!E:%{!pipe:%g.s}}}}%{E:%W{o*}}%{M:%W{o*}}%{MM:%W{o*}} |\n",
-    "%{!M:%{!MM:%{!E:%{!S:as %a %Y\
+    "%{!M:%{!MM:%{!E:%{!S:" ASSEMBLER_NAME " %a %Y\
                     %{c:%W{o*}%{!o*:-o %w%b%O}}%{!c:-o %d%w%u%O}\
 		    %{!pipe:%g.s} %A\n }}}}"}},
 #include "specs.h"
@@ -1971,7 +1975,7 @@ find_a_file (pprefix, name, mode)
   int len = pprefix->max_len + strlen (name) + strlen (file_suffix) + 1;
 
 #ifdef DEFAULT_ASSEMBLER
-  if (! strcmp(name, "as") && access (DEFAULT_ASSEMBLER, mode) == 0) {
+  if (! strcmp(name, ASSEMBLER_NAME) && access (DEFAULT_ASSEMBLER, mode) == 0) {
     name = DEFAULT_ASSEMBLER;
     len = strlen(name)+1;
     temp = xmalloc (len);
@@ -3108,6 +3112,11 @@ process_command (argc, argv)
   add_prefix (&startfile_prefixes,
 	      concat (tooldir_prefix, "lib", dir_separator_str, NULL_PTR),
 	      "BINUTILS", 0, 0, NULL_PTR);
+
+#ifdef TARGET_ASSEMBLER_PREFIX
+  add_prefix (&exec_prefixes, TARGET_ASSEMBLER_PREFIX,
+              "BINUTILS", 0, 0, NULL_PTR);
+#endif
 
   /* More prefixes are enabled in main, after we read the specs file
      and determine whether this is cross-compilation or not.  */

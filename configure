@@ -974,11 +974,16 @@ t loop
 
   AR=${AR-${host_alias}-ar}
   case "${target_os}" in
-    qdos) AR_FOR_TARGET=${AR_FOR_TARGET-'$(QDOS_AR_FOR_TARGET)'} ;;
-    *) AR_FOR_TARGET=${AR_FOR_TARGET-${target_alias}-ar} ;;
+    qdos)
+      AR_FOR_TARGET=${AR_FOR_TARGET-'$(QDOS_AR_FOR_TARGET)'}
+      AS_FOR_TARGET=${AS_FOR_TARGET-'$(QDOS_AS_FOR_TARGET)'}
+      ;;
+    *)
+      AR_FOR_TARGET=${AR_FOR_TARGET-${target_alias}-ar}
+      AS_FOR_TARGET=${AS_FOR_TARGET-${target_alias}-as}
+      ;;
   esac
   AS=${AS-${host_alias}-as}
-  AS_FOR_TARGET=${AS_FOR_TARGET-${target_alias}-as}
   BISON=${BISON-bison}
   CC=${CC-${host_alias}-gcc}
   CFLAGS=${CFLAGS-"-g -O2"}
