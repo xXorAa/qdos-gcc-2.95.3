@@ -5,6 +5,7 @@ build_tooldir = $(patsubst %/,%,$(exec_prefix))
 AR_FOR_TARGET = $(build_tooldir)/bin/qdos-ar$(build_exeext)
 
 CPP_INSTALL_NAME = qdos-cpp
+INSTALL_GCOV = no
 
 qdos.o: $(srcdir)/config/m68k/qdos.c config.h system.h rtl.h genrtl.h \
 	tree.h tree-check.h flags.h except.h function.h expr.h insn-codes.h \

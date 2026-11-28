@@ -411,6 +411,7 @@ LIB2FUNCS_EXTRA =
 # Handle cpp installation.
 INSTALL_CPP=
 UNINSTALL_CPP=
+INSTALL_GCOV = yes
 
 # We do not try to build float.h anymore.  Let configure select the
 # appropriate pre-built float.h file for the target.
@@ -2547,12 +2548,15 @@ install-common: native installdirs $(EXTRA_PARTS) lang.install-common
 	fi
 	-rm -f $(libsubdir)/cpp0$(exeext)
 	$(INSTALL_PROGRAM) cpp0$(exeext) $(libsubdir)/cpp0$(exeext)
-# Install gcov if it was compiled.
+# Install gcov if enabled and compiled.
+ifeq ($(INSTALL_GCOV),yes)
 	-if [ -f gcov$(exeext) ]; \
 	then \
 	    rm -f $(bindir)/gcov$(exeext); \
 	    $(INSTALL_PROGRAM) gcov$(exeext) $(bindir)/$(GCOV_INSTALL_NAME)$(exeext); \
 	fi
+
+endif
 
 # Install the driver program as $(target_alias)-gcc
 # and also as either gcc (if native) or $(gcc_tooldir)/bin/gcc.
@@ -2708,7 +2712,9 @@ uninstall: intl.uninstall lang.uninstall $(UNINSTALL_CPP)
 	-rm -rf $(bindir)/$(PROTOIZE_CROSS_NAME)$(exeext)
 	-rm -rf $(bindir)/$(UNPROTOIZE_INSTALL_NAME)$(exeext)
 	-rm -rf $(bindir)/$(UNPROTOIZE_CROSS_NAME)$(exeext)
+ifeq ($(INSTALL_GCOV),yes)
 	-rm -rf $(bindir)/$(GCOV_INSTALL_NAME)$(exeext)
+endif
 	-rm -rf $(man1dir)/$(GCC_INSTALL_NAME)$(manext)
 	-rm -rf $(man1dir)/$(GCC_CROSS_NAME)$(manext)
 	-rm -rf $(man1dir)/cccp$(manext)
