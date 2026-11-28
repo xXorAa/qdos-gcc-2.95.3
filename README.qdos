@@ -36,7 +36,8 @@ compiler and generate m68k assembly with:
   make -C gcc all.build
   gcc/xgcc -Bgcc/ -m68000 -S example.c -o example.s
 
-The full build and install put 'qdos-gcc' in /usr/local/bin/.
+The full build and install put `qdos-gcc` and `qdos-cpp` in
+`/usr/local/bin` by default.
 
 Install the assembler wrapper as `qdos-as` (or `qdos-as.exe` on Windows)
 in `exec_prefix/bin`, alongside the QDOS linker. The compiler
@@ -70,7 +71,9 @@ machine-description generators run on Linux.
 To generate assembly on Windows, copy xgcc.exe, cc1.exe and cpp0.exe to the
 same directory and run `xgcc.exe -B./ -m68000 -S example.c -o example.s`
 from that directory. Object files and linked programs also require the QDOS
-assembler, linker and target libraries for the Windows toolchain.
+assembler, linker and target libraries for the Windows toolchain. For
+standalone preprocessing, copy `cpp.exe` as `qdos-cpp.exe` alongside
+`cpp0.exe` and run `qdos-cpp.exe -B./ example.c`.
 
 Special Flags
 =============
